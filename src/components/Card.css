@@ -1,0 +1,137 @@
+.card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  cursor: pointer;
+  perspective: 1000px;
+  border-radius: 8px;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card:focus {
+  outline: 2px solid #007acc;
+  outline-offset: 2px;
+}
+
+.card--disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.card--disabled:hover {
+  transform: none;
+}
+
+.card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.3s;
+  transform-style: preserve-3d;
+  border-radius: 8px;
+}
+
+.card--flipped .card__inner {
+  transform: rotateY(180deg);
+}
+
+.card__front,
+.card__back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  border: 2px solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card__front {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card__back {
+  background: white;
+  transform: rotateY(180deg);
+  padding: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card__back-pattern {
+  font-size: 3rem;
+  opacity: 0.8;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.card__image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.card--matched {
+  animation: matchedPulse 0.6s ease-in-out;
+}
+
+.card--matched .card__front,
+.card--matched .card__back {
+  border-color: #28a745;
+  box-shadow: 0 0 15px rgba(40, 167, 69, 0.4);
+}
+
+@keyframes matchedPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .card {
+    border-radius: 6px;
+  }
+
+  .card__inner,
+  .card__front,
+  .card__back {
+    border-radius: 6px;
+  }
+
+  .card__back-pattern {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    border-radius: 4px;
+  }
+
+  .card__inner,
+  .card__front,
+  .card__back {
+    border-radius: 4px;
+  }
+
+  .card__back-pattern {
+    font-size: 1.5rem;
+  }
+}

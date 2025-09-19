@@ -13,7 +13,7 @@
   - Write unit tests for asset loading and card pair generation
   - _Requirements: 1.2, 1.3_
 
-- [ ] 3. Create Card component with basic functionality
+- [x] 3. Create Card component with basic functionality
 
   - Implement Card component with click handling and visual states
   - Add CSS styles for card appearance (face-down, flipped, matched states)

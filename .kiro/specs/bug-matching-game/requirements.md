@@ -72,3 +72,14 @@ A bug matching game where players need to find and match pairs of identical bug 
 3. WHEN cards are permanently matched THEN the system SHALL provide visual indication of their matched state
 4. WHEN the game state changes THEN the system SHALL update the mistake counter display immediately
 5. WHEN the game ends THEN the system SHALL clearly communicate whether the player won or lost
+
+### Requirement 7
+
+**User Story:** As a developer, I want to use vanilla CSS for styling instead of CSS frameworks, so that I have full control over the visual design and maintain a lightweight codebase.
+
+#### Acceptance Criteria
+
+1. WHEN implementing the user interface THEN the system SHALL use vanilla CSS for all styling
+2. WHEN styling components THEN the system SHALL NOT use CSS frameworks like Tailwind, Bootstrap, or similar
+3. WHEN writing styles THEN the system SHALL use CSS modules, styled-components, or standard CSS files
+4. WHEN creating animations and transitions THEN the system SHALL use CSS animations and transitions rather than JavaScript-based animation libraries
